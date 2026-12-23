@@ -9,7 +9,6 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 
 const W = 1080, H = 1350;
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const toDataUri = (buf, mime) => `data:${mime};base64,${buf.toString('base64')}`;
-const BG = toDataUri(fs.readFileSync(path.join(__dirname, 'assets/bg.jpg')), 'image/jpeg');
 const samplePath = path.join(__dirname, 'assets/sample.jpg');
 const DEFAULT_PHOTO = fs.existsSync(samplePath)
   ? toDataUri(fs.readFileSync(samplePath), 'image/jpeg')
@@ -25,7 +24,6 @@ const getBrowser = () => (browserPromise ||= puppeteer.launch({
 
 async function render({ name, photo, scale = 2, format = 'png', quality = 95 }) {
   const html = template
-    .replace('{{BG}}', () => BG)
     .replace('{{PHOTO}}', () => photo || DEFAULT_PHOTO)
     .replace('{{NAME}}', () => esc(name));
 
