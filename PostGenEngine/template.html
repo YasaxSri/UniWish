@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCT Birthday Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --navy:#061329;
+    --navy2:#0a2042;
+    --blue:#1265c9;
+    --light:#65b8ff;
+    --cyan:#a9e2ff;
+    --white:#f5faff;
+    --muted:#c1d5ed;
+}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+html,body{
+    width:1080px;
+    height:1350px;
+    overflow:hidden;
+    background:var(--navy);
+}
+#post{
+    position:relative;
+    width:1080px;
+    height:1350px;
+    overflow:hidden;
+    color:var(--white);
+    background:linear-gradient(145deg,#061329,#0b2450 55%,#061329);
+}
+.layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+.bg{
+    background:url("./assets/bg.jpg") center 40%/cover;
+    filter:brightness(.32) saturate(.65);
+    transform:scale(1.03);
+}
+.shade{
+    background:
+    linear-gradient(180deg,#061329e8 0%,#06132970 35%,#06132988 65%,#061329 100%),
+    radial-gradient(ellipse at 50% 45%,transparent 10%,#061329bb 100%);
+}
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(65px);
+}
+.g1{
+    width:500px;
+    height:500px;
+    left:-240px;
+    bottom:50px;
+    background:#1265c966;
+}
+.g2{
+    width:500px;
+    height:500px;
+    right:-250px;
+    top:300px;
+    background:#168bff55;
+}
+.g3{
+    width:400px;
+    height:400px;
+    left:350px;
+    top:-280px;
+    background:#65b8ff44;
+}
+.bokeh{
+    opacity:.6;
+    background:
+    radial-gradient(circle at 8% 8%,#a9e2ff 0 2px,transparent 3px),
+    radial-gradient(circle at 22% 15%,#65b8ff 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 10%,#a9e2ff 0 3px,transparent 4px),
+    radial-gradient(circle at 94% 35%,#65b8ff 0 2px,transparent 3px),
+    radial-gradient(circle at 5% 70%,#65b8ff 0 3px,transparent 4px),
+    radial-gradient(circle at 90% 75%,#a9e2ff 0 2px,transparent 3px),
+    radial-gradient(circle at 40% 90%,#65b8ff 0 2px,transparent 3px);
+}
+.frame{
+    position:absolute;
+    inset:25px;
+    border:2px solid #65b8ff88;
+}
+.frame:before{
+    content:"";
+    position:absolute;
+    inset:9px;
+    border:1px solid #65b8ff35;
+}
+.corner{
+    position:absolute;
+    width:75px;
+    height:75px;
+    border-color:var(--light);
+    border-style:solid;
+}
+.c1{top:25px;left:25px;border-width:4px 0 0 4px}
+.c2{top:25px;right:25px;border-width:4px 4px 0 0}
+.c3{bottom:25px;left:25px;border-width:0 0 4px 4px}
+.c4{bottom:25px;right:25px;border-width:0 4px 4px 0}
+.content{
+    position:absolute;
+    inset:0;
+    padding:65px 75px 55px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    text-align:center;
+}
+.brand{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+}
+.logo{
+    width:65px;
+    height:65px;
+    border:1px solid #65b8ff99;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font:700 24px Outfit;
+    color:var(--cyan);
+    box-shadow:0 0 25px #168bff44,inset 0 0 15px #168bff22;
+}
+.brand b{
+    font:700 22px Montserrat;
+    letter-spacing:.12em;
+    color:#e8f5ff;
+}
+.brand small{
+    font:500 13px Montserrat;
+    letter-spacing:.3em;
+    color:var(--light);
+}
+.hb{
+    margin-top:5px;
+}
+.hb small{
+    display:block;
+    font:700 35px Montserrat;
+    letter-spacing:.65em;
+    padding-left:.65em;
+    color:var(--cyan);
+}
+.hb h1{
+    font:400 175px/1.12 "Great Vibes",cursive;
+    margin-top:-5px;
+    padding:0 20px;
+    background:linear-gradient(180deg,#fff 20%,#a9e2ff 85%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 8px 20px #168bff66);
+}
+.separator{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    width:440px;
+    color:var(--light);
+    font-size:20px;
+}
+.separator i{
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg,transparent,var(--light));
+}
+.separator i:last-child{
+    transform:scaleX(-1);
+}
+.photo-frame{
+    position:relative;
+    width:390px;
+    padding:12px;
+    background:linear-gradient(145deg,#eaf8ff,#65b8ff,#1265c9);
+    border-radius:8px;
+    box-shadow:0 25px 65px #000b,0 0 35px #168bff44;
+    transform:rotate(-1deg);
+}
+.photo-frame:before{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border:1px solid #a9e2ff88;
+    border-radius:12px;
+}
+.photo-frame img{
+    display:block;
+    width:100%;
+    height:355px;
+    object-fit:cover;
+    object-position:center 20%;
+    border:3px solid #fff;
+}
+.tag{
+    position:relative;
+    margin-top:-8px;
+    max-width:900px;
+    min-width:300px;
+    padding:12px 42px 17px;
+    background:linear-gradient(110deg,#eaf8ff,#fff,#c9eaff);
+    color:#0a2850;
+    border-radius:5px;
+    font:400 57px/1.2 "Kaushan Script",cursive;
+    white-space:nowrap;
+    transform:rotate(-1deg);
+    box-shadow:0 12px 35px #0009;
+}
+.wish{
+    max-width:850px;
+    color:#d9eaff;
+    font:400 28px/1.55 "Playfair Display",serif;
+}
+.wish em{
+    color:var(--cyan);
+    font-weight:600;
+}
+.cheers{
+    color:var(--light);
+    font:400 40px/1.3 "Great Vibes",cursive;
+    text-shadow:0 0 20px #168bff88;
+}
+.footer{
+    font:500 12px Montserrat;
+    letter-spacing:.28em;
+    color:#91b7df;
+    opacity:.8;
+}
+.decor{
+    position:absolute;
+    pointer-events:none;
+    opacity:.75;
+}
+.d1{
+    left:35px;
+    top:430px;
+}
+.d2{
+    right:35px;
+    top:400px;
+}
+</style>
+</head>
+<body>
+<div id="post">
+
+<div class="layer bg"></div>
+<div class="layer shade"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+<div class="layer bokeh"></div>
+
+<div class="frame"></div>
+<div class="corner c1"></div>
+<div class="corner c2"></div>
+<div class="corner c3"></div>
+<div class="corner c4"></div>
+
+<svg class="decor d1" width="65" height="280" viewBox="0 0 65 280" fill="none">
+<path d="M40 5C-5 45 65 75 20 120S65 190 20 275" stroke="#65b8ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M40 5C-5 45 65 75 20 120S65 190 20 275" stroke="#65b8ff" stroke-width="12" opacity=".12" filter="blur(5px)"/>
+</svg>
+
+<svg class="decor d2" width="65" height="280" viewBox="0 0 65 280" fill="none">
+<path d="M25 5C70 45 0 75 45 120S0 190 45 275" stroke="#65b8ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M25 5C70 45 0 75 45 120S0 190 45 275" stroke="#65b8ff" stroke-width="12" opacity=".12" filter="blur(5px)"/>
+</svg>
+
+<div class="content">
+
+<div class="hb">
+    <small>HAPPY</small>
+    <h1>Birthday</h1>
+</div>
+
+<div class="separator">
+    <i></i>✦<i></i>
+</div>
+
+<div class="photo-frame">
+    <img id="photo" alt="Birthday Person" src="{{PHOTO}}">
+</div>
+
+<div class="tag" id="nameTag">{{NAME}}</div>
+
+<div class="separator">
+    <i></i>✧<i></i>
+</div>
+
+<p class="wish">
+    Wishing you a wonderful birthday filled with joy and unforgettable moments!<br>
+    May the year ahead bring you<br>
+    <em>happiness, success, and endless opportunities.</em><br>
+    Keep inspiring and achieving greatness!
+</p>
+
+<div class="cheers">
+    Cheers to another wonderful year! ♡
+</div>
+
+<div class="footer">
+    FACULTY OF COMPUTING AND TECHNOLOGY
+</div>
+
+</div>
+</div>
+
+<script>
+const tag=document.getElementById('nameTag');
+
+function fitTag(){
+    let size=57;
+    tag.style.fontSize=size+'px';
+    while(tag.scrollWidth>900 && size>25){
+        size-=1;
+        tag.style.fontSize=size+'px';
+    }
+}
+fitTag();
+window.addEventListener('load',fitTag);
+</script>
+</body>
+</html>
