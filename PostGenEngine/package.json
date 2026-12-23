@@ -1,0 +1,14 @@
+{
+  "name": "birthday-post-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "extract": "node extract-assets.js original.html",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "puppeteer": "^22.15.0"
+  }
+}
