@@ -1,8 +1,5 @@
 # Birthday WhatsApp Bot
 
-Reads birthdays from a Google Sheet, generates a poster with your API, and posts it to a
-WhatsApp group and/or channel at 00:00 Sri Lanka time.
-
 ## 1. Install (Node.js 20.6 or newer)
 
     npm install
