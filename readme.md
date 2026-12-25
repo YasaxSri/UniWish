@@ -15,15 +15,15 @@
 
 UniWish reads birthdays from a Google Sheet, creates a personalised poster and posts it to your WhatsApp groups and channels at midnight (Sri Lanka time by default).
 
-## ✨ Features
+## Features
 
-- 🎂 Posts at 00:00, and catches up the same day if it was offline
-- 🖼️ 1080 × 1350 posters with the person’s name and photo
-- 🔒 Uses a photo only when the person gave permission
-- 🔁 Retries failures every 15 minutes and avoids duplicate posts
-- 📅 Celebrates 29 February birthdays on 28 February in non-leap years
+- Posts at 00:00, and catches up the same day if it was offline
+- 1080 × 1350 posters with the person’s name and photo
+- Uses a photo only when the person gave permission
+- Retries failures every 15 minutes and avoids duplicate posts
+- Celebrates 29 February birthdays on 28 February in non-leap years
 
-## 🧩 How it works
+## How it works
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
 | `PostGenEngine/` | Express + Puppeteer API that renders the poster |
 | `WaAutoPost/` | Scheduler that reads the sheet and posts to WhatsApp |
 
-## 🚀 Getting started
+## Getting started
 
 You need **Node.js 20.6 or newer** and a spare WhatsApp number.
 
@@ -114,7 +114,7 @@ curl -X POST http://localhost:3000/birthday \
   -F "name=Jane Perera" -F "photo=@jane.jpg" -o birthday.png
 ```
 
-## 🖥️ Running on a server
+## Running on a server
 
 ```bash
 npm i -g pm2
@@ -124,7 +124,7 @@ pm2 save
 
 The machine, bot and poster API must all be running.
 
-## ⚠️ Important
+## Important
 
 - This project uses [Baileys](https://github.com/WhiskeySockets/Baileys), an unofficial WhatsApp Web library. WhatsApp may restrict numbers that use it.
 - Never commit `.env`, `auth/`, `service-account.json` or student data.
