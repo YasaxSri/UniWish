@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="UniWish logo" width="420">
+  <img src="assets/UniWishLogo.png" alt="UniWish logo" width="420">
 </p>
 
 <p align="center">
