@@ -97,7 +97,7 @@ Add `-- <channel invite link>` to `npm run targets` to get a channel ID. The lin
 | `PHOTO_HOST` / `PHOTO_PORT` | How the API reaches the bot for photos | `127.0.0.1` / `3999` |
 | `REQUIRE_CONSENT` | Require photo permission | `true` |
 
-## 🔌 Poster API
+## Poster API
 
 `POST /birthday` returns an image. `GET /health` checks the service.
 
