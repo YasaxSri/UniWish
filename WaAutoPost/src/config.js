@@ -15,6 +15,7 @@ export const config = {
   photoHost: env.PHOTO_HOST || '127.0.0.1',
   photoPort: Number(env.PHOTO_PORT || 3999),
   requireConsent: env.REQUIRE_CONSENT !== 'false',
+  defaultPhoto: env.DEFAULT_PHOTO ?? './assets/placeholder.png',
 
   // Group IDs end in @g.us, channel IDs end in @newsletter.
   targets: list(env.TARGETS),
