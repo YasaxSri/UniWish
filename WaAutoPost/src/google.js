@@ -42,7 +42,6 @@ export function driveFileId(link) {
   return link.match(/[?&]id=([\w-]+)/)?.[1] ?? link.match(/\/d\/([\w-]+)/)?.[1] ?? null;
 }
 
-/** Downloads a Form upload: with the service account if there is a key, else by public link. */
 export async function downloadPhoto(link) {
   const id = driveFileId(link);
   if (!id) throw new Error('Photo cell is not a Google Drive link');
@@ -50,7 +49,6 @@ export async function downloadPhoto(link) {
     const res = await publicGet(`https://drive.google.com/uc?export=download&id=${id}`);
     const mimeType = res.headers.get('content-type') ?? '';
     if (!mimeType.startsWith('image/')) {
-      // A private file answers with a sign-in web page instead of the image.
       throw new Error('Photo is not public. Share the upload folder as "Anyone with the link: Viewer".');
     }
     return { buffer: Buffer.from(await res.arrayBuffer()), mimeType };
