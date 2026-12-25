@@ -4,10 +4,9 @@ import qrcode from 'qrcode-terminal';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { config } from './config.js';
 
-/** Connects to WhatsApp, shows a QR code on first run, and reconnects when dropped. */
 export async function connectWhatsApp() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
-  const acks = new Map(); // message id -> error code, or null when accepted
+  const acks = new Map(); 
   let sock;
   let open = false;
   let ready;
@@ -52,7 +51,7 @@ export async function connectWhatsApp() {
       const message = await sock.sendMessage(target, { image, caption });
       const id = message.key.id;
       for (let i = 0; i < 60 && !acks.has(id); i++) await sleep(500);
-      if (!acks.has(id)) return 'unconfirmed'; // may have arrived, so do not send again
+      if (!acks.has(id)) return 'unconfirmed'; 
       const error = acks.get(id);
       if (error) throw new Error(`WhatsApp rejected the post (error ${error})`);
       return 'sent';
