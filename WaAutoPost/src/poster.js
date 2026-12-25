@@ -8,7 +8,6 @@ import { downloadPhoto } from './google.js';
 const photos = new Map();
 let server;
 
-/** Serves a downloaded photo on a random, temporary URL so the poster API can fetch it. */
 async function hostPhoto(photo) {
   if (!server) {
     const s = createServer((req, res) => {
