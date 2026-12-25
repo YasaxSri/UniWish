@@ -1,0 +1,7 @@
+node_modules/
+.env
+service-account.json
+auth/
+data/
+out/
+*.csv
