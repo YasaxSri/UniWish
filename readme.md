@@ -84,7 +84,7 @@ npm start               # keep running
 
 Add `-- <channel invite link>` to `npm run targets` to get a channel ID. The linked account must own or administer the channel.
 
-## ⚙️ Configuration (`WaAutoPost/.env`)
+## Configuration (`WaAutoPost/.env`)
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
