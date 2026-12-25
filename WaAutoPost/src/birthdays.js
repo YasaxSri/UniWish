@@ -1,4 +1,3 @@
-/** Today's date in the given timezone. */
 export function todayIn(timezone, now = new Date()) {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-CA', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -8,7 +7,6 @@ export function todayIn(timezone, now = new Date()) {
   return { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day) };
 }
 
-/** Accepts a Google Sheets serial number or an M/D/YYYY string. The year is ignored. */
 export function parseBirthday(value) {
   if (typeof value === 'number') {
     const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(value) * 86_400_000);
@@ -25,11 +23,9 @@ export function parseBirthday(value) {
 export function isBirthday(birthday, { year, month, day }) {
   if (birthday.month === month && birthday.day === day) return true;
   const leap = new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1;
-  // 29 February birthdays are celebrated on 28 February in non-leap years.
   return !leap && birthday.month === 2 && birthday.day === 29 && month === 2 && day === 28;
 }
 
-/** Turns sheet rows (header row first) into people. A later submission replaces an earlier one. */
 export function toPeople(rows, warn = console.warn) {
   if (!rows.length) return [];
   const header = rows[0].map((h) => String(h).trim().toLowerCase());
