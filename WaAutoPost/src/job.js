@@ -10,10 +10,6 @@ export async function birthdaysOn(date = todayIn(config.timezone)) {
 export const captionFor = (person) =>
   config.caption.replaceAll('{name}', person.name).replaceAll('\\n', '\n');
 
-/**
- * Posts today's wishes. `send` resolves to "sent" or "unconfirmed" and throws if
- * the message definitely did not go out. Returns the number of failures.
- */
 export async function postBirthdays({ send, state, date = todayIn(config.timezone) }) {
   const people = await birthdaysOn(date);
   const day = `${date.year}-${date.month}-${date.day}`;
