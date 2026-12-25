@@ -1,13 +1,12 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-/** Remembers what was posted so a restart or retry never posts twice. */
 export async function openState(file) {
   let sent = {};
   try {
     sent = JSON.parse(await readFile(file, 'utf8'));
   } catch (err) {
-    if (err.code !== 'ENOENT') throw err; // a damaged file must not cause reposts
+    if (err.code !== 'ENOENT') throw err; 
   }
   return {
     has: (key) => key in sent,
