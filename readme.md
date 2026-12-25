@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Automatic birthday posters and wishes on WhatsApp</b><br>
-  Faculty of Computing and Technology · University of Kelaniya
+  Open source, for any university, faculty, batch or student club
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Poster-Puppeteer-40B5A4" alt="Puppeteer">
 </p>
 
-UniWish reads birthdays from a Google Sheet, creates a personalised poster and posts it to your WhatsApp groups and channels at midnight (Sri Lanka time by default).
+UniWish reads birthdays from a Google Sheet, creates a personalised poster and posts it to your WhatsApp groups and channels at midnight in your time zone. (Sri Lanka time by default).
 
 ## Features
 
