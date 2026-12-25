@@ -128,4 +128,3 @@ The machine, bot and poster API must all be running.
 
 - This project uses [Baileys](https://github.com/WhiskeySockets/Baileys), an unofficial WhatsApp Web library. WhatsApp may restrict numbers that use it.
 - Never commit `.env`, `auth/`, `service-account.json` or student data.
-- The poster API has no authentication, so do not expose it to the internet.
