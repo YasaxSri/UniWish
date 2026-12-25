@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { extname } from 'node:path';
 import { config } from './config.js';
 import { downloadPhoto } from './google.js';
 
@@ -29,13 +31,23 @@ async function hostPhoto(photo) {
   };
 }
 
+const imageTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+
+async function placeholder() {
+  const mimeType = imageTypes[extname(config.defaultPhoto).toLowerCase()];
+  if (!mimeType) throw new Error('DEFAULT_PHOTO must be a png, jpg or webp file');
+  return { buffer: await readFile(config.defaultPhoto), mimeType };
+}
+
 export async function generatePoster(person) {
-  let hosted;
+  let photo;
   if (person.photo && config.requireConsent && !person.consent) {
-    console.log(`${person.name}: no photo permission, generating without photo`);
+    console.log(`${person.name}: no photo permission, not using the uploaded photo`);
   } else if (person.photo) {
-    hosted = await hostPhoto(await downloadPhoto(person.photo));
+    photo = await downloadPhoto(person.photo);
   }
+  if (!photo && config.defaultPhoto) photo = await placeholder();
+  const hosted = photo && (await hostPhoto(photo));
 
   try {
     const res = await fetch(config.apiUrl, {
