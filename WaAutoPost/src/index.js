@@ -8,10 +8,9 @@ import { openState } from './state.js';
 
 const args = process.argv.slice(2);
 
-/** Generates posters into ./out without touching WhatsApp. */
 async function dryRun() {
   const date = todayIn(config.timezone);
-  const override = args[args.indexOf('--dry-run') + 1]; // optional MM-DD
+  const override = args[args.indexOf('--dry-run') + 1]; 
   if (override) {
     const m = override.match(/^(\d{1,2})-(\d{1,2})$/);
     if (!m) throw new Error('Date must be MM-DD, for example 12-09');
@@ -27,7 +26,6 @@ async function dryRun() {
   }
 }
 
-/** Prints group IDs, and a channel ID when given its invite link. */
 async function showTargets() {
   const { connectWhatsApp } = await import('./whatsapp.js');
   const wa = await connectWhatsApp();
@@ -69,11 +67,11 @@ async function run() {
   };
 
   const options = { timezone: config.timezone };
-  cron.schedule('0 0 * * *', safeJob, options); // midnight
-  cron.schedule('15,30,45 * * * *', safeJob, options); // retries and late submissions
+  cron.schedule('0 0 * * *', safeJob, options); 
+  cron.schedule('15,30,45 * * * *', safeJob, options); 
   cron.schedule('0 1-23 * * *', safeJob, options);
   console.log(`Scheduled for 00:00 ${config.timezone}`);
-  await safeJob(); // catch up if the bot was offline at midnight
+  await safeJob(); 
 }
 
 const main = args.includes('--dry-run') ? dryRun : args.includes('--targets') ? showTargets : run;
